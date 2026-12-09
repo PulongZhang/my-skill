@@ -197,23 +197,33 @@ def generate(data: dict, template: Path, output: Path) -> None:
     record_cell = main_table.rows[5].cells[0]
     replace_paragraph_text(record_cell.paragraphs[2], data.get("purpose", ""))
     issues = data.get("issues") or []
-    issue_rows = [
-        [
-            str(index),
-            item.get("questioner", ""),
-            item.get("question", ""),
-            item.get("owner", ""),
-            item.get("solution", ""),
-            item.get("result", "待确认"),
-        ]
-        for index, item in enumerate(issues, 1)
-    ]
+    remaining = data.get("remaining_issues") or []
+    pending_questions = {(item.get("description") or "").strip() for item in remaining}
+    issue_rows = []
+    for index, item in enumerate(issues, 1):
+        question = (item.get("question") or "").strip()
+        if question and question in pending_questions:
+            raise ValueError(f"同一问题只能归入一张表：{question}")
+        result = (item.get("result") or "").strip()
+        solution = (item.get("solution") or "").strip()
+        if result in {"已处理", "暂不调整", "无需处理"}:
+            # Preserve the decision recorded in older meeting data.
+            if result not in solution:
+                solution = f"{solution}（{result}）" if solution else result
+        elif result != "已确认":
+            raise ValueError(
+                f"问题记录第 {index} 项“{question}”需要核对会议材料。"
+                "有明确答复或方案时填写具体内容并将结果写为“已确认”，否则归入遗留问题。"
+            )
+        issue_rows.append([
+            str(index), item.get("questioner", ""), question,
+            item.get("owner", ""), solution, "已确认",
+        ])
     if not issue_rows:
         issue_rows = [["1", "", "无", "", "", ""]]
     fill_rows(record_cell.tables[0], issue_rows)
 
     remaining_cell = main_table.rows[6].cells[0]
-    remaining = data.get("remaining_issues") or []
     remaining_rows = [
         [
             str(index),
