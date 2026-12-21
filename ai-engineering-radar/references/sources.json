@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "name": "Anthropic 和 Claude",
+      "sources": [
+        {
+          "id": "claude-dev",
+          "name": "Claude / claude.dev",
+          "url": "https://claude.dev/",
+          "mode": "feed",
+          "scope": "Claude 开发生态内容；按文章实际署名判断发布团队，并区分团队文章与社区文章。"
+        },
+        {
+          "id": "anthropic-engineering",
+          "name": "Anthropic Engineering",
+          "url": "https://www.anthropic.com/engineering",
+          "mode": "feed",
+          "scope": "优先看 Claude Code、Agent 系统、上下文工程、评估和生产落地的工程文章。"
+        },
+        {
+          "id": "claude-resources",
+          "name": "Claude Resources / Articles",
+          "url": "https://claude.com/resources/articles",
+          "mode": "feed",
+          "scope": "从资源与文章列表中筛出团队工作流、真实案例和方法论；跳过纯产品介绍。"
+        }
+      ]
+    },
+    {
+      "name": "OpenAI",
+      "sources": [
+        {
+          "id": "openai-engineering",
+          "name": "OpenAI News / Engineering",
+          "url": "https://openai.com/news/engineering/",
+          "mode": "feed",
+          "scope": "工程团队的系统设计、评估、可靠性与研发实践。"
+        },
+        {
+          "id": "openai-codex",
+          "name": "OpenAI Developers / Codex",
+          "url": "https://developers.openai.com/blog/topic/codex",
+          "mode": "feed",
+          "scope": "Codex 的工作流、上下文、长任务、工具集成和团队采用经验。"
+        },
+        {
+          "id": "openai-cookbook",
+          "name": "OpenAI Cookbook",
+          "url": "https://developers.openai.com/cookbook/",
+          "mode": "feed",
+          "scope": "选择能反映 Agent 架构、工具使用、评估或生产模式的新 recipe，不逐条收录常规提示词示例。"
+        }
+      ]
+    },
+    {
+      "name": "Google 和 Gemini",
+      "sources": [
+        {
+          "id": "google-developers",
+          "name": "Google Developers Blog",
+          "url": "https://developers.googleblog.com/",
+          "mode": "feed",
+          "scope": "从全站内容中筛出 Gemini、AI 编程、Agent、评估与开发者工作流相关文章。"
+        },
+        {
+          "id": "google-antigravity",
+          "name": "Google Antigravity Blog",
+          "url": "https://antigravity.google/blog",
+          "mode": "feed",
+          "scope": "AI 辅助软件开发的工具设计、团队实践和工程经验。"
+        },
+        {
+          "id": "google-cloud-ai",
+          "name": "Google Cloud Blog / AI & Machine Learning",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning",
+          "mode": "feed",
+          "scope": "关注有真实案例、架构或生产经验的企业 Agent 与 AI 平台文章，过滤纯发布稿。"
+        },
+        {
+          "id": "google-deepmind",
+          "name": "Google DeepMind Blog",
+          "url": "https://deepmind.google/blog/",
+          "mode": "feed",
+          "scope": "研究方法、能力评估、规模化、科学发现和 AI 发展方向；要求观点有依据，不只看发布热度。"
+        }
+      ]
+    },
+    {
+      "name": "其他团队的官方博客",
+      "sources": [
+        {
+          "id": "cursor",
+          "name": "Cursor Blog",
+          "url": "https://cursor.com/blog",
+          "mode": "feed",
+          "scope": "AI 编程产品背后的检索、上下文、代码生成、长任务和模型评估工程。"
+        },
+        {
+          "id": "github-copilot",
+          "name": "GitHub Blog / AI & ML / Copilot",
+          "url": "https://github.blog/ai-and-ml/github-copilot/",
+          "mode": "feed",
+          "scope": "Copilot 的研发工作流、代码审查、测试、安全和团队采用案例。"
+        },
+        {
+          "id": "cognition",
+          "name": "Cognition Blog",
+          "url": "https://cognition.com/blog",
+          "mode": "feed",
+          "scope": "编码 Agent 的自主执行、上下文、验证、恢复与工程约束。"
+        },
+        {
+          "id": "langchain",
+          "name": "LangChain Blog",
+          "url": "https://www.langchain.com/blog",
+          "mode": "feed",
+          "scope": "Agent 架构、上下文管理、评估、可观测性和生产部署；排除只介绍功能更新的内容。"
+        },
+        {
+          "id": "cloudflare-agents",
+          "name": "Cloudflare Blog / Agents",
+          "url": "https://blog.cloudflare.com/tag/agents/",
+          "mode": "feed",
+          "scope": "Agent 运行时、工具与 MCP、沙箱、状态、安全和分布式工程实践。"
+        },
+        {
+          "id": "vercel",
+          "name": "Vercel Blog",
+          "url": "https://vercel.com/blog",
+          "mode": "feed",
+          "scope": "从全站中筛出 AI 编程、Agent 基础设施、部署反馈环和真实团队经验。"
+        },
+        {
+          "id": "huggingface-blog",
+          "name": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog",
+          "mode": "feed",
+          "scope": "关注开放模型、Agent 工程、评估和研究实践；社区投稿必须核实并写出实际作者与来源。"
+        }
+      ]
+    },
+    {
+      "name": "社区",
+      "sources": [
+        {
+          "id": "hacker-news",
+          "name": "Hacker News",
+          "url": "https://news.ycombinator.com/",
+          "mode": "snapshot",
+          "scope": "每次抓取执行时官方 API 的前 100 条 top stories；逐条筛选，并同时阅读入选候选的原文与讨论。"
+        }
+      ]
+    }
+  ]
+}

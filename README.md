@@ -76,6 +76,7 @@ description: Use when handling the example workflow.
 
 当前使用 Python 脚本的 Skill：
 
+- `ai-engineering-radar`
 - `azure-devops-pr-code-review`
 - `daily-work-summary`
 - `dingtalk-aitable`
